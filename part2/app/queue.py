@@ -1,6 +1,9 @@
-"""File queue, initial intentionally unlocked implementation."""
+"""FIFO file queue protected across threads and processes on Linux."""
+from contextlib import contextmanager
+import fcntl
+import os
 from pathlib import Path
-import time
+import tempfile
 
 
 def clean_name(name: str) -> str:
@@ -12,26 +15,53 @@ def clean_name(name: str) -> str:
     return name
 
 
+@contextmanager
+def locked(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Stable inode: never replace or remove this file while running.
+    with path.with_suffix('.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
 def read_names(path):
     return path.read_text(encoding='utf-8').splitlines() if path.exists() else []
 
 
+def replace_names(path, names):
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+                                         delete=False) as file:
+            tmp = Path(file.name)
+            file.writelines(n + '\n' for n in names)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(tmp, path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
 def join(path, name):
-    name = clean_name(name)
+    name = clean_name(name)  # Validate before touching disk.
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    names = read_names(path)
-    time.sleep(0.02)  # Deliberate race demonstration only.
-    names.append(name)
-    path.write_text(''.join(n + '\n' for n in names), encoding='utf-8')
-    return len(names)
+    with locked(path):
+        names = read_names(path)
+        names.append(name)
+        replace_names(path, names)
+        return len(names)
 
 
 def take(path):
     path = Path(path)
-    names = read_names(path)
-    if not names:
-        raise LookupError('empty')
-    first = names.pop(0)
-    path.write_text(''.join(n + '\n' for n in names), encoding='utf-8')
-    return first
+    with locked(path):
+        names = read_names(path)
+        if not names:
+            raise LookupError('empty')
+        first = names.pop(0)
+        replace_names(path, names)
+        return first
