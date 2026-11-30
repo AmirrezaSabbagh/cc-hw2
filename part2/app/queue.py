@@ -1,29 +1,37 @@
-"""Queue stored as one name per line.
-
-The HTTP server must call these functions. Tests call them directly,
-with a temporary directory, and do not start Docker.
-"""
-
-from __future__ import annotations
-
+"""File queue, initial intentionally unlocked implementation."""
 from pathlib import Path
+import time
 
 
-def join(path: str | Path, name: str) -> int:
-    """Append one person and return the ticket number.
-
-    The ticket number is how many names are in the file after this join.
-    Strip spaces around the name before storing it.
-    Raise ValueError, and do not create or change the file, when the
-    stripped name is empty, longer than 40 characters, or the original
-    name contains a newline.
-    """
-    raise NotImplementedError("TODO: append a line and return the ticket number")
+def clean_name(name: str) -> str:
+    if not isinstance(name, str) or any(c in name for c in '\n\r\v\f\x1c\x1d\x1e\x85\u2028\u2029'):
+        raise ValueError('invalid name')
+    name = name.strip()
+    if not name or len(name) > 40:
+        raise ValueError('invalid name')
+    return name
 
 
-def take(path: str | Path) -> str:
-    """Remove and return the first name.
+def read_names(path):
+    return path.read_text(encoding='utf-8').splitlines() if path.exists() else []
 
-    Raise LookupError when the file is missing or has no names.
-    """
-    raise NotImplementedError("TODO: remove the first line and return that name")
+
+def join(path, name):
+    name = clean_name(name)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    names = read_names(path)
+    time.sleep(0.02)  # Deliberate race demonstration only.
+    names.append(name)
+    path.write_text(''.join(n + '\n' for n in names), encoding='utf-8')
+    return len(names)
+
+
+def take(path):
+    path = Path(path)
+    names = read_names(path)
+    if not names:
+        raise LookupError('empty')
+    first = names.pop(0)
+    path.write_text(''.join(n + '\n' for n in names), encoding='utf-8')
+    return first
