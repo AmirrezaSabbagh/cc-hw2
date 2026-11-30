@@ -158,7 +158,7 @@ git push -u origin update-site
 از part2، بعد از خاموش کردن پروژه اصلی:
 ```bash
 docker compose -p cc-bonus -f compose.bonus.yaml up -d --build --scale app=3 app
-docker compose -p cc-bonus -f compose.bonus.yaml up -d
+docker compose -p cc-bonus -f compose.bonus.yaml up -d --scale app=3
 docker compose -p cc-bonus -f compose.bonus.yaml restart proxy
 docker compose -p cc-bonus -f compose.bonus.yaml ps
 python tools/concurrent_join.py --url http://localhost:8000 --drain

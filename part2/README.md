@@ -29,7 +29,7 @@ Use a fresh disposable project/volume for each experiment. Never run these destr
 ## Bonus: Redis and Prometheus
 ```bash
 docker compose -p cc-bonus -f compose.bonus.yaml up -d --build --scale app=3 app
-docker compose -p cc-bonus -f compose.bonus.yaml up -d
+docker compose -p cc-bonus -f compose.bonus.yaml up -d --scale app=3
 docker compose -p cc-bonus -f compose.bonus.yaml restart proxy
 python tools/concurrent_join.py --url http://localhost:8000 --drain
 python tools/concurrent_next.py --url http://localhost:8000
