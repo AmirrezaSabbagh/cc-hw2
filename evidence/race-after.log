@@ -1,0 +1,11 @@
+{
+  "processes": 3,
+  "successful_joins": 200,
+  "unique_tickets": 200,
+  "stored": 200,
+  "missing_names": 0,
+  "taken": 200,
+  "unique_taken": 200,
+  "final_empty": true,
+  "passed": true
+}

@@ -1,0 +1,379 @@
+FFFFFFFFFF.FF                                                            [100%]
+=================================== FAILURES ===================================
+__________________ test_rejected_name_does_not_change_file[] ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch0')
+name = ''
+
+    @pytest.mark.parametrize("name", ["", "   ", "a" * 41, "ali\n", "\n"])
+    def test_rejected_name_does_not_change_file(tmp_path: Path, name: str) -> None:
+        path = tmp_path / "queue.txt"
+        path.write_text("kept\n", encoding="utf-8")
+        before = path.read_bytes()
+        with pytest.raises(ValueError):
+>           join(path, name)
+
+tests/test_queue.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch0/queue.txt')
+name = ''
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+_________________ test_rejected_name_does_not_change_file[   ] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch1')
+name = '   '
+
+    @pytest.mark.parametrize("name", ["", "   ", "a" * 41, "ali\n", "\n"])
+    def test_rejected_name_does_not_change_file(tmp_path: Path, name: str) -> None:
+        path = tmp_path / "queue.txt"
+        path.write_text("kept\n", encoding="utf-8")
+        before = path.read_bytes()
+        with pytest.raises(ValueError):
+>           join(path, name)
+
+tests/test_queue.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch1/queue.txt')
+name = '   '
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+_ test_rejected_name_does_not_change_file[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch2')
+name = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("name", ["", "   ", "a" * 41, "ali\n", "\n"])
+    def test_rejected_name_does_not_change_file(tmp_path: Path, name: str) -> None:
+        path = tmp_path / "queue.txt"
+        path.write_text("kept\n", encoding="utf-8")
+        before = path.read_bytes()
+        with pytest.raises(ValueError):
+>           join(path, name)
+
+tests/test_queue.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch2/queue.txt')
+name = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+________________ test_rejected_name_does_not_change_file[ali\n] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch3')
+name = 'ali\n'
+
+    @pytest.mark.parametrize("name", ["", "   ", "a" * 41, "ali\n", "\n"])
+    def test_rejected_name_does_not_change_file(tmp_path: Path, name: str) -> None:
+        path = tmp_path / "queue.txt"
+        path.write_text("kept\n", encoding="utf-8")
+        before = path.read_bytes()
+        with pytest.raises(ValueError):
+>           join(path, name)
+
+tests/test_queue.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch3/queue.txt')
+name = 'ali\n'
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+_________________ test_rejected_name_does_not_change_file[\n] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch4')
+name = '\n'
+
+    @pytest.mark.parametrize("name", ["", "   ", "a" * 41, "ali\n", "\n"])
+    def test_rejected_name_does_not_change_file(tmp_path: Path, name: str) -> None:
+        path = tmp_path / "queue.txt"
+        path.write_text("kept\n", encoding="utf-8")
+        before = path.read_bytes()
+        with pytest.raises(ValueError):
+>           join(path, name)
+
+tests/test_queue.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_ch4/queue.txt')
+name = '\n'
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+___________________ test_rejected_name_does_not_create_file ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_cr0')
+
+    def test_rejected_name_does_not_create_file(tmp_path: Path) -> None:
+        path = tmp_path / "queue.txt"
+        with pytest.raises(ValueError):
+>           join(path, "")
+
+tests/test_queue.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_rejected_name_does_not_cr0/queue.txt')
+name = ''
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+_______________________ test_join_take_and_ticket_number _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_join_take_and_ticket_numb0')
+
+    def test_join_take_and_ticket_number(tmp_path: Path) -> None:
+        path = tmp_path / "queue.txt"
+>       assert join(path, "  Ali  ") == 1
+               ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_queue.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_join_take_and_ticket_numb0/queue.txt')
+name = '  Ali  '
+
+    def join(path: str | Path, name: str) -> int:
+        """Append one person and return the ticket number.
+    
+        The ticket number is how many names are in the file after this join.
+        Strip spaces around the name before storing it.
+        Raise ValueError, and do not create or change the file, when the
+        stripped name is empty, longer than 40 characters, or the original
+        name contains a newline.
+        """
+>       raise NotImplementedError("TODO: append a line and return the ticket number")
+E       NotImplementedError: TODO: append a line and return the ticket number
+
+app/queue.py:21: NotImplementedError
+__________________________ test_take_missing_or_empty __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_take_missing_or_empty0')
+
+    def test_take_missing_or_empty(tmp_path: Path) -> None:
+        path = tmp_path / "queue.txt"
+        with pytest.raises(LookupError):
+>           take(path)
+
+tests/test_queue.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-0/test_take_missing_or_empty0/queue.txt')
+
+    def take(path: str | Path) -> str:
+        """Remove and return the first name.
+    
+        Raise LookupError when the file is missing or has no names.
+        """
+>       raise NotImplementedError("TODO: remove the first line and return that name")
+E       NotImplementedError: TODO: remove the first line and return that name
+
+app/queue.py:29: NotImplementedError
+________________________ test_http_health_join_and_next ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_http_health_join_and_next0')
+
+    def test_http_health_join_and_next(tmp_path: Path) -> None:
+>       port = _start(tmp_path)
+               ^^^^^^^^^^^^^^^^
+
+tests/test_queue.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_http_health_join_and_next0')
+
+    def _start(tmp_path: Path) -> int:
+        port = _free_port()
+        thread = threading.Thread(
+            target=serve,
+            args=("127.0.0.1", port, str(tmp_path)),
+            daemon=True,
+        )
+        thread.start()
+        deadline = time.time() + 3
+        while time.time() < deadline:
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                    return port
+            except OSError:
+                time.sleep(0.05)
+>       raise AssertionError("server did not start")
+E       AssertionError: server did not start
+
+tests/test_queue.py:75: AssertionError
+______________________ test_http_invalid_name_keeps_file _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_http_invalid_name_keeps_f0')
+
+    def test_http_invalid_name_keeps_file(tmp_path: Path) -> None:
+>       port = _start(tmp_path)
+               ^^^^^^^^^^^^^^^^
+
+tests/test_queue.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_http_invalid_name_keeps_f0')
+
+    def _start(tmp_path: Path) -> int:
+        port = _free_port()
+        thread = threading.Thread(
+            target=serve,
+            args=("127.0.0.1", port, str(tmp_path)),
+            daemon=True,
+        )
+        thread.start()
+        deadline = time.time() + 3
+        while time.time() < deadline:
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                    return port
+            except OSError:
+                time.sleep(0.05)
+>       raise AssertionError("server did not start")
+E       AssertionError: server did not start
+
+tests/test_queue.py:75: AssertionError
+_______________________ test_student_id_is_latin_digits ________________________
+
+    def test_student_id_is_latin_digits() -> None:
+>       assert re.fullmatch(r"[0-9]+", _text("student-id"))
+E       AssertionError: assert None
+E        +  where None = <function fullmatch at 0x7fc9a7aac680>('[0-9]+', 'YOUR_ID')
+E        +    where <function fullmatch at 0x7fc9a7aac680> = re.fullmatch
+E        +    and   'YOUR_ID' = _text('student-id')
+
+tests/test_site.py:28: AssertionError
+_____________________ test_name_and_sentence_are_filled_in _____________________
+
+    def test_name_and_sentence_are_filled_in() -> None:
+>       assert _text("student-name") not in {"", "YOUR_NAME"}
+E       AssertionError: assert 'YOUR_NAME' not in {'', 'YOUR_NAME'}
+E        +  where 'YOUR_NAME' = _text('student-name')
+
+tests/test_site.py:32: AssertionError
+=============================== warnings summary ===============================
+tests/test_queue.py::test_http_health_join_and_next
+  /opt/pyvenv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (serve)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/lib/python3.13/threading.py", line 994, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/cc/delivery/code/part2/app/server.py", line 18, in serve
+      raise NotImplementedError("TODO: serve the queue API")
+  NotImplementedError: TODO: serve the queue API
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_queue.py::test_http_invalid_name_keeps_file
+  /opt/pyvenv/lib/python3.13/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (serve)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+      self.run()
+      ~~~~~~~~^^
+    File "/usr/lib/python3.13/threading.py", line 994, in run
+      self._target(*self._args, **self._kwargs)
+      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/cc/delivery/code/part2/app/server.py", line 18, in serve
+      raise NotImplementedError("TODO: serve the queue API")
+  NotImplementedError: TODO: serve the queue API
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_queue.py::test_rejected_name_does_not_change_file[] - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_rejected_name_does_not_change_file[   ] - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_rejected_name_does_not_change_file[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_rejected_name_does_not_change_file[ali\n] - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_rejected_name_does_not_change_file[\n] - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_rejected_name_does_not_create_file - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_join_take_and_ticket_number - NotImplementedError: TODO: append a line and return the ticket number
+FAILED tests/test_queue.py::test_take_missing_or_empty - NotImplementedError: TODO: remove the first line and return that name
+FAILED tests/test_queue.py::test_http_health_join_and_next - AssertionError: server did not start
+FAILED tests/test_queue.py::test_http_invalid_name_keeps_file - AssertionError: server did not start
+FAILED tests/test_site.py::test_student_id_is_latin_digits - AssertionError: assert None
+ +  where None = <function fullmatch at 0x7fc9a7aac680>('[0-9]+', 'YOUR_ID')
+ +    where <function fullmatch at 0x7fc9a7aac680> = re.fullmatch
+ +    and   'YOUR_ID' = _text('student-id')
+FAILED tests/test_site.py::test_name_and_sentence_are_filled_in - AssertionError: assert 'YOUR_NAME' not in {'', 'YOUR_NAME'}
+ +  where 'YOUR_NAME' = _text('student-name')
+12 failed, 1 passed, 2 warnings in 6.20s
